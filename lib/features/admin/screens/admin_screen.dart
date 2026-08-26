@@ -42,6 +42,8 @@ class _AdminScreenState extends State<AdminScreen> {
           ),
         ),
       ),
+    bottomNavigationBar: AdminBottomBar(),
+    
     );
   }
 }

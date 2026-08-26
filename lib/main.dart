@@ -30,10 +30,9 @@ class _MyAppState extends State<MyApp> {
 
   @override
   void initState() {
-    // LOGIN BYPASS: disabled while backend auth is unavailable locally.
-    // WidgetsBinding.instance.addPostFrameCallback((_) {
-    //   authService.getUserData(context: context);
-    // });
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      authService.getUserData(context: context);
+    });
     super.initState();
   }
 
@@ -55,13 +54,11 @@ class _MyAppState extends State<MyApp> {
         primaryColor: GlobalVariables.secondaryColor,
       ),
       onGenerateRoute: (settings) => generateRoute(settings),
-      // LOGIN BYPASS: forced to BottomBar while backend auth is unavailable locally.
-      // Original: Provider.of<UserProvider>(context).user.token.isNotEmpty
-      //     ? Provider.of<UserProvider>(context).user.type == 'user'
-      //           ? const BottomBar()
-      //           : AdminScreen()
-      //     : const AuthScreen(),
-      home: const BottomBar(),
+      home: Provider.of<UserProvider>(context).user.token.isNotEmpty
+          ? Provider.of<UserProvider>(context).user.type == 'user'
+                ? const BottomBar()
+                : AdminScreen()
+          : const AuthScreen(),
     );
   }
 }
